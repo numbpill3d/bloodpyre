@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLOODPYRE PROCLAMATION</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=EB+Garamond:wght@400;500;600&family=Pirata+One&display=swap');
+        
+        :root {
+            --blood-red: #8B0000;
+            --deep-red: #5e0000;
+            --ember-orange: #e25822;
+            --ash-gray: #1a1a1a;
+            --bone-white: #e8e6d9;
+            --shadow-black: #0a0a0a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #000;
+            color: var(--bone-white);
+            font-family: 'EB Garamond', serif;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        /* Background Animation */
+        #background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 90%;
+            width: 1200px;
+            margin: 2rem auto;
+            background-color: rgba(10, 10, 10, 0.85);
+            border: 2px solid var(--blood-red);
+            box-shadow: 0 0 20px rgba(139, 0, 0, 0.5), 0 0 40px rgba(139, 0, 0, 0.3), 0 0 60px rgba(139, 0, 0, 0.2);
+            padding: 0;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header */
+        .header {
+            width: 100%;
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+            background-image: url('/api/placeholder/1200/200');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 2px solid var(--blood-red);
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(0deg, rgba(0,0,0,0.8) 0%, rgba(139,0,0,0.4) 50%, rgba(0,0,0,0.8) 100%);
+        }
+        
+        .header h1 {
+            font-family: 'Pirata One', cursive;
+            font-size: 4rem;
+            color: var(--bone-white);
+            text-shadow: 0 0 10px var(--blood-red), 0 0 20px var(--ember-orange);
+            z-index: 2;
+            letter-spacing: 2px;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* Main Content Layout */
+        .content-wrapper {
+            display: flex;
+            position: relative;
+            min-height: 800px;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background-color: rgba(20, 20, 20, 0.9);
+            border-right: 1px solid var(--blood-red);
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(139,0,0,0.2) 0%, rgba(10,10,10,0) 70%);
+            pointer-events: none;
+        }
+        
+        .sidebar-title {
+            font-family: 'Cinzel', serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--bone-white);
+            border-bottom: 1px solid var(--ember-orange);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-shadow: 0 0 5px var(--blood-red);
+        }
+        
+        .nav-links {
+            list-style-type: none;
+        }
+        
+        .nav-links li {
+            margin-bottom: 1rem;
+        }
+        
+        .nav-links a {
+            display: block;
+            color: var(--bone-white);
+            text-decoration: none;
+            padding: 0.5rem;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover, .nav-links a:focus {
+            border-left: 3px solid var(--blood-red);
+            background-color: rgba(139, 0, 0, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .nav-links a:before {
+            content: ">> ";
+            color: var(--ember-orange);
+        }
+        
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-wrap: wrap;
+            padding: 1.5rem;
+        }
+        
+        .column {
+            flex: 1;
+            min-width: 300px;
+            padding: 0 1rem;
+        }
+        
+        .section {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background-color: rgba(26, 26, 26, 0.7);
+            border: 1px solid var(--deep-red);
+            position: relative;
+        }
+        
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, transparent, var(--blood-red), transparent);
+        }
+        
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--ember-orange);
+            text-shadow: 1px 1px 2px var(--shadow-black);
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title::before, .section-title::after {
+            content: "{}";
+            color: var(--blood-red);
+            margin: 0 0.5rem;
+            font-family: monospace;
+        }
+        
+        .section-content {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        /* Floating Images */
+        .floating-image {
+            float: right;
+            margin: 0 0 0.5rem 1rem;
+            border: 1px solid var(--blood-red);
+            width: 120px;
+            height: 120px;
+            background-image: url('/api/placeholder/120/120');
+            background-size: cover;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .floating-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(139, 0, 0, 0.5), transparent);
+            z-index: 1;
+        }
+        
+        .left-image {
+            float: left;
+            margin: 0 1rem 0.5rem 0;
+        }
+        
+        /* Scrolling Marquee */
+        .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            background-color: var(--shadow-black);
+            border-top: 1px solid var(--blood-red);
+            border-bottom: 1px solid var(--blood-red);
+            padding: 0.5rem 0;
+            margin: 1rem 0;
+        }
+        
+        .marquee {
+            display: flex;
+            animation: scroll 20s linear infinite;
+        }
+        
+        .marquee-item {
+            flex-shrink: 0;
+            width: 88px;
+            height: 32px;
+            margin: 0 10px;
+            background-image: url('/api/placeholder/88/32');
+            background-size: cover;
+            border: 1px solid var(--deep-red);
+        }
+        
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-1000px); }
+        }
+        
+        /* Tabbed Content */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--blood-red);
+            margin-bottom: 1rem;
+        }
+        
+        .tab {
+            padding: 0.5rem 1rem;
+            background-color: var(--ash-gray);
+            border: 1px solid var(--deep-red);
+            border-bottom: none;
+            margin-right: 0.5rem;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        
+        .tab.active {
+            background-color: var(--blood-red);
+            color: var(--bone-white);
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 1rem;
+            background-color: rgba(26, 26, 26, 0.5);
+            border: 1px solid var(--deep-red);
+            border-top: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Collapsible Content */
+        .collapsible {
+            background-color: var(--ash-gray);
+            color: var(--bone-white);
+            cursor: pointer;
+            padding: 0.8rem;
+            width: 100%;
+            border: 1px solid var(--deep-red);
+            text-align: left;
+            outline: none;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .collapsible:hover {
+            background-color: rgba(139, 0, 0, 0.3);
+        }
+        
+        .collapsible:after {
+            content: '+';
+            color: var(--ember-orange);
+            font-weight: bold;
+            float: right;
+            margin-left: 5px;
+        }
+        
+        .active.collapsible:after {
+            content: '-';
+        }
+        
+        .collapsible-content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: rgba(26, 26, 26, 0.5);
+            border-left: 1px solid var(--deep-red);
+            border-right: 1px solid var(--deep-red);
+            border-bottom: 1px solid var(--deep-red);
+        }
+        
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background-color: rgba(26, 26, 26, 0.7);
+        }
+        
+        th, td {
+            padding: 0.5rem;
+            border: 1px solid var(--deep-red);
+            text-align: left;
+        }
+        
+        th {
+            background-color: var(--blood-red);
+            color: var(--bone-white);
+            font-family: 'Cinzel', serif;
+        }
+        
+        tr:nth-child(even) {
+            background-color: rgba(139, 0, 0, 0.1);
+        }
+        
+        /* Chatbox */
+        .chatbox {
+            height: 200px;
+            overflow-y: auto;
+            border: 1px solid var(--deep-red);
+            background-color: rgba(10, 10, 10, 0.8);
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .chat-message {
+            margin-bottom: 0.5rem;
+            padding: 0.5rem;
+            border-radius: 3px;
+        }
+        
+        .chat-message.incoming {
+            background-color: rgba(139, 0, 0, 0.2);
+            border-left: 3px solid var(--blood-red);
+        }
+        
+        .chat-message.outgoing {
+            background-color: rgba(226, 88, 34, 0.2);
+            border-right: 3px solid var(--ember-orange);
+            text-align: right;
+        }
+        
+        .chat-input {
+            display: flex;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 0.5rem;
+            background-color: var(--ash-gray);
+            border: 1px solid var(--deep-red);
+            color: var(--bone-white);
+        }
+        
+        .chat-input button {
+            padding: 0.5rem 1rem;
+            background-color: var(--blood-red);
+            border: 1px solid var(--deep-red);
+            color: var(--bone-white);
+            cursor: pointer;
+        }
+        
+        /* Music Player */
+        .music-player {
+            background-color: rgba(26, 26, 26, 0.7);
+            border: 1px solid var(--deep-red);
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .music-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+        
+        .music-controls button {
+            background-color: var(--ash-gray);
+            border: 1px solid var(--deep-red);
+            color: var(--bone-white);
+            padding: 0.3rem 0.5rem;
+            cursor: pointer;
+        }
+        
+        .track-info {
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+        
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .gallery-item {
+            height: 100px;
+            background-image: url('/api/placeholder/100/100');
+            background-size: cover;
+            background-position: center;
+            border: 1px solid var(--deep-red);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+            border-color: var(--ember-orange);
+        }
+        
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(139, 0, 0, 0.5), transparent);
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-item:hover::before {
+            opacity: 0.7;
+        }
+        
+        /* 3D Widget */
+        .threejs-container {
+            width: 100%;
+            height: 200px;
+            background-color: rgba(10, 10, 10, 0.8);
+            border: 1px solid var(--deep-red);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .content-wrapper {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--blood-red);
+                padding-bottom: 1rem;
+            }
+            
+            .nav-links {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 0 0.5rem 0.5rem 0;
+            }
+            
+            .column {
+                min-width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .container {
+                margin: 1rem auto;
+                max-width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animation -->
+    <div id="background-animation"></div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header Image -->
+        <header class="header">
+            <h1>BLOODPYRE PROCLAMATION</h1>
+        </header>
+        
+        <!-- Content Wrapper -->
+        <div class="content-wrapper">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h2 class="sidebar-title">DOMINION</h2>
+                <ul class="nav-links">
+                    <li><a href="#manifesto">The Manifesto</a></li>
+                    <li><a href="#rituals">Arcane Rituals</a></li>
+                    <li><a href="#chronicles">Blood Chronicles</a></li>
+                    <li><a href="#communion">Dark Communion</a></li>
+                    <li><a href="#arsenal">Spiritual Arsenal</a></li>
+                    <li><a href="#disciples">Worthy Disciples</a></li>
+                </ul>
+                
+                <!-- Floating Image in Sidebar -->
+                <div class="floating-image" style="float: none; margin: 2rem auto; width: 150px; height: 150px;"></div>
+                
+                <!-- Collapsible Section in Sidebar -->
+                <button class="collapsible">DARK WISDOM</button>
+                <div class="collapsible-content">
+                    <div style="padding: 1rem;">
+                        <p>The flames reveal truths unseen by mortal eyes. Drink deep from the chalice of knowledge.</p>
+                        <ul style="list-style-type: none; margin-top: 1rem;">
+                            <li>[-] Ancient Texts</li>
+                            <li>[-] Forbidden Glyphs</li>
+                            <li>[-] Blood Sigils</li>
+                        </ul>
+                    </div>
+                </div>
+            </aside>
+            
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- First Column -->
+                <div class="column">
+                    <!-- Marquee -->
+                    <div class="marquee-container">
+                        <div class="marquee">
+                            <div class="marquee-item"></div>
+                            <div class="marquee-item"></div>
+                            <div class="marquee-item"></div>
+                            <div class="marquee-item"></div>
+                            <div class="marquee-item"></div>
+                            <div class="marquee-item"></div>
+                            <div class="marquee-item"></div>
+                            <div class="marquee-item"></div>
+                            <div class="marquee-item"></div>
+                            <div class="marquee-item"></div>
+                            <div class="marquee-item"></div>
+                            <div class="marquee-item"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Manifesto Section -->
+                    <section id="manifesto" class="section">
+                        <h2 class="section-title">THE MANIFESTO</h2>
+                        <div class="section-content">
+                            <div class="floating-image"></div>
+                            <p>From the depths of eternal night rises the BLOODPYRE—a monument to humanity's transformation through sacred flames. We who bear witness to the coming age stand as harbingers of aesthetic superiority, unchained from earthly limitations.</p>
+                            <p>Our proclamation echoes across time and space: Metamorphosis through sacred flame. Beauty through destruction. Transcendence through pain.</p>
+                            <p>The weak cling to false idols of comfort. The strong embrace the purifying agony of change. Which path will you choose?</p>
+                        </div>
+                    </section>
+                    
+                    <!-- Tabbed Content Section -->
+                    <section class="section">
+                        <h2 class="section-title">ARCANE TABLETS</h2>
+                        <div class="tabs">
+                            <div class="tab active" data-tab="origin">ORIGIN</div>
+                            <div class="tab" data-tab="revelation">REVELATION</div>
+                            <div class="tab" data-tab="ascension">ASCENSION</div>
+                        </div>
+                        <div class="tab-content active" id="origin">
+                            <div class="floating-image left-image"></div>
+                            <p>From the cosmic ashes of dead stars comes the spark that ignites our collective pyre. Ancient texts speak of the first bloodpyre—raised in defiance against cosmic indifference, a monument to humanity's refusal to fade into oblivion.</p>
+                            <p>Our lineage stretches back to the primal flames that first baptized mankind in the crucible of transcendence.</p>
+                        </div>
+                        <div class="tab-content" id="revelation">
+                            <p>Through the veil of pain comes clarity. Through the embrace of sacred fire comes understanding. The bloodpyre reveals truths hidden from those who fear its transformative power.</p>
+                            <p>Our scrolls contain revelations burned into existence by those who came before—maps to realms beyond mortal comprehension.</p>
+                        </div>
+                        <div class="tab-content" id="ascension">
+                            <p>The final metamorphosis awaits all who surrender to the bloodpyre's embrace. Ascension is not granted; it is seized by those with the courage to be unmade and reborn.</p>
+                            <p>The path is dangerous. The journey painful. The reward beyond description.</p>
+                        </div>
+                    </section>
+                    
+                    <!-- Table Section -->
+                    <section id="rituals" class="section">
+                        <h2 class="section-title">RITUAL CALENDAR</h2>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>RITUAL</th>
+                                    <th>MOON PHASE</th>
+                                    <th>OFFERING</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Ignition Rites</td>
+                                    <td>New Moon</td>
+                                    <td>Personal Sacrifice</td>
+                                </tr>
+                                <tr>
+                                    <td>Blood Consecration</td>
+                                    <td>Waxing Crescent</td>
+                                    <td>Crimson Essence</td>
+                                </tr>
+                                <tr>
+                                    <td>Communion of Ashes</td>
+                                    <td>Full Moon</td>
+                                    <td>Remnants of Transformation</td>
+                                </tr>
+                                <tr>
+                                    <td>Veil Piercing</td>
+                                    <td>Waning Gibbous</td>
+                                    <td>Psychic Energy</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+                </div>
+                
+                <!-- Second Column -->
+                <div class="column">
+                    <!-- 3D Widget -->
+                    <section class="section">
+                        <h2 class="section-title">COSMIC EMBER</h2>
+                        <div class="threejs-container" id="threejs-container"></div>
+                    </section>
+                    
+                    <!-- Chronicles Section -->
+                    <section id="chronicles" class="section">
+                        <h2 class="section-title">BLOOD CHRONICLES</h2>
+                        <div class="section-content">
+                            <div class="floating-image left-image"></div>
+                            <p>The annals of the bloodpyre are written in ash and ember, chronicling the journey of those who have walked the path of sacred transformation. Each tale a testament to the power of willful metamorphosis.</p>
+                            
+                            <button class="collapsible">CHAPTER I: THE AWAKENING</button>
+                            <div class="collapsible-content">
+                                <div style="padding: 1rem;">
+                                    <p>The first embers sparked in the heart of one who dared question existence. Pain became teacher. Fire became mentor. Blood became ink. Thus began our sacred tradition.</p>
+                                </div>
+                            </div>
+                            
+                            <button class="collapsible">CHAPTER II: THE COVENANT</button>
+                            <div class="collapsible-content">
+                                <div style="padding: 1rem;">
+                                    <p>Seven disciples gathered at the crossroads of despair and transcendence. Their pact, sealed in blood and flame, echoes still through the corridors of time. Their names, burned into the collective consciousness of all who follow.</p>
+                                </div>
+                            </div>
+                            
+                            <button class="collapsible">CHAPTER III: THE RECKONING</button>
+                            <div class="collapsible-content">
+                                <div style="padding: 1rem;">
+                                    <p>The great testing came as prophesied. Many fell away, unable to bear the weight of truth. Those who remained were forever changed, their essence bound to the eternal bloodpyre.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Chat Box -->
+                    <section id="communion" class="section">
+                        <h2 class="section-title">DARK COMMUNION</h2>
+                        <div class="chatbox" id="chatbox">
+                            <div class="chat-message incoming">
+                                <strong>Pyrekeeper:</strong> The flames rise higher tonight. Who seeks transformation?
+                            </div>
+                            <div class="chat-message outgoing">
+                                <strong>Acolyte:</strong> I have brought the sacred offerings. My spirit yearns for the burning.
+                            </div>
+                            <div class="chat-message incoming">
+                                <strong>Pyrekeeper:</strong> To be consumed is to be reborn. Are you prepared for what lies beyond the veil of flesh?
+                            </div>
+                            <div class="chat-message outgoing">
+                                <strong>Acolyte:</strong> I fear not the pain of becoming. I embrace the bloodpyre's judgment.
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" placeholder="Speak your truth...">
+                            <button>SEND</button>
+                        </div>
+                    </section>
+                    
+                    <!-- Music Player -->
+                    <section class="section">
+                        <h2 class="section-title">CEREMONIAL HYMNS</h2>
+                        <div class="music-player">
+                            <div class="track-info">Now Playing: "Crimson Transformation Rite I"</div>
+                            <div class="progress-bar" style="height: 5px; background-color: var(--ash-gray); margin: 0.5rem 0;">
+                                <div style="width: 30%; height: 100%; background-color: var(--blood-red);"></div>
+                            </div>
+                            <div class="music-controls">
+                                <button>|<<</button>
+                                <button>||</button>
+                                <button>>>|</button>
+                                <span>2:13 / 7:45</span>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Gallery -->
+                    <section id="arsenal" class="section">
+                        <h2 class="section-title">SPIRITUAL ARSENAL</h2>
+                        <p>Sacred artifacts of power, forged in the heart of the bloodpyre. Each imbued with transformative energy.</p>
+                        <div class="gallery">
+                            <div class="gallery-item"></div>
+                            <div class="gallery-item"></div>
+                            <div class="gallery-item"></div>
+                            <div class="gallery-item"></div>
+                            <div class="gallery-item"></div>
+                            <div class="gallery-item"></div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- JavaScript for Functionality -->
+    <script>
+        // Tab Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs
+                    tabs.forEach(t => t.classList.remove('active'));
+                    
+                    // Add active class to clicked tab
+                    tab.classList.add('active');
+                    
+                    // Hide all tab content
+                    const tabContents = document.querySelectorAll('.tab-content');
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Show corresponding tab content
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Collapsible Functionality
+            const collapsibles = document.querySelectorAll('.collapsible');
+            
+            collapsibles.forEach(collapsible => {
+                collapsible.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    const content = this.nextElementSibling;
+                    
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                    }
+                });
+            });
+            
+            // Chat Functionality
+            const chatInput = document.querySelector('.chat-input input');
+            const chatSendButton = document.querySelector('.chat-input button');
+            const chatbox = document.getElementById('chatbox');
+            
+            chatSendButton.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            function sendMessage() {
+                if (chatInput.value.trim() === '') return;
+                
+                const message = document.createElement('div');
+                message.className = 'chat-message outgoing';
+                message.innerHTML = `<strong>Acolyte:</strong> ${chatInput.value}`;
+                
+                chatbox.appendChild(message);
+                chatbox.scrollTop = chatbox.scrollHeight;
+                
+                // Clear input
+                chatInput.value = '';
+                
+                // Simulate response after a delay
+                setTimeout(() => {
+                    const responses = [
+                        "The bloodpyre acknowledges your offering. Approach with reverence.",
+                        "Your words echo in the chamber of ascension. Continue the ritual.",
+                        "The flames speak your name. Your transformation accelerates.",
+                        "Interesting. The ancient texts predicted one such as you would arrive.",
+                        "Your journey along the path of fire has only just begun."
+                    ];
+                    
+                    const responseMsg = document.createElement('div');
+                    responseMsg.className = 'chat-message incoming';
+                    responseMsg.innerHTML = `<strong>Pyrekeeper:</strong> ${responses[Math.floor(Math.random() * responses.length)]}`;
+                    
+                    chatbox.appendChild(responseMsg);
+                    chatbox.scrollTop = chatbox.scrollHeight;
+                }, 1000);
+            }
+            
+            // Background Animation with Three.js
+            const createBackgroundAnimation = () => {
+                // Import Three.js from CDN
+                const script = document.createElement('script');
+                script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+                document.head.appendChild(script);
+                
+                script.onload = () => {
+                    const scene = new THREE.Scene();
+                    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+                    
+                    const renderer = new THREE.WebGLRenderer({ alpha: true });
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                    document.getElementById('background-animation').appendChild(renderer.domElement);
+                    
+                    // Create particles
+                    const particlesGeometry = new THREE.BufferGeometry();
+                    const particlesCount = 1000;
+                    
+                    const posArray = new Float32Array(particlesCount * 3);
+                    const colorsArray = new Float32Array(particlesCount * 3);
+                    
+                    for (let i = 0; i < particlesCount * 3; i++) {
+                        posArray[i] = (Math.random() - 0.5) * 50;
+                        
+                        // Colors: red to orange gradient for embers
+                        if (i % 3 === 0) { // R value
+                            colorsArray[i] = Math.random() * 0.3 + 0.7; // 0.7-1.0 (high red)
+                        } else if (i % 3 === 1) { // G value
+                            colorsArray[i] = Math.random() * 0.3; // 0.0-0.3 (low green)
+                        } else { // B value
+                            colorsArray[i] = Math.random() * 0.1; // 0.0-0.1 (very low blue)
+                        }
+                    }
+                    
+                    particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+                    particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colorsArray, 3));
+                    
+                    const particlesMaterial = new THREE.PointsMaterial({
+                        size: 0.05,
+                        vertexColors: true,
+                        transparent: true,
+                        opacity: 0.7
+                    });
+                    
+                    const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+                    scene.add(particlesMesh);
+                    
+                    camera.position.z = 30;
+                    
+                    // Animation
+                    const animate = () => {
+                        requestAnimationFrame(animate);
+                        
+                        particlesMesh.rotation.x += 0.0003;
+                        particlesMesh.rotation.y += 0.0005;
+                        
+                        // Simulate rising embers
+                        const positions = particlesGeometry.attributes.position.array;
+                        
+                        for (let i = 0; i < positions.length; i += 3) {
+                            // Move particles upward slowly
+                            positions[i + 1] += 0.01;
+                            
+                            // If particle goes too high, reset it to bottom
+                            if (positions[i + 1] > 25) {
+                                positions[i] = (Math.random() - 0.5) * 50; // Random X
+                                positions[i + 1] = -25; // Bottom Y
+                                positions[i + 2] = (Math.random() - 0.5) * 50; // Random Z
+                            }
+                        }
+                        
+                        particlesGeometry.attributes.position.needsUpdate = true;
+                        
+                        renderer.render(scene, camera);
+                    };
+                    
+                    animate();
+                    
+                    // Handle window resize
+                    window.addEventListener('resize', () => {
+                        camera.aspect = window.innerWidth / window.innerHeight;
+                        camera.updateProjectionMatrix();
+                        renderer.setSize(window.innerWidth, window.innerHeight);
+                    });
+                };
+            };
+            
+            createBackgroundAnimation();
+            
+            // 3D Widget with Three.js
+            const create3DWidget = () => {
+                // Wait for Three.js to load
+                const checkThreeLoaded = setInterval(() => {
+                    if (window.THREE) {
+                        clearInterval(checkThreeLoaded);
+                        init3DWidget();
+                    }
+                }, 100);
+                
+                function init3DWidget() {
+                    const container = document.getElementById('threejs-container');
+                    const width = container.clientWidth;
+                    const height = container.clientHeight;
+                    
+                    const scene = new THREE.Scene();
+                    const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+                    
+                    const renderer = new THREE.WebGLRenderer({ alpha: true });
+                    renderer.setSize(width, height);
+                    container.appendChild(renderer.domElement);
+                    
+                    // Create a glowing orb (bloodpyre ember)
+                    const geometry = new THREE.SphereGeometry(1, 32, 32);
+                    const material = new THREE.MeshBasicMaterial({
+                        color: 0x8B0000,
+                        transparent: true,
+                        opacity: 0.9
+                    });
+                    
+                    const ember = new THREE.Mesh(geometry, material);
+                    scene.add(ember);
+                    
+                    // Add an outer glow
+                    const glowGeometry = new THREE.SphereGeometry(1.2, 32, 32);
+                    const glowMaterial = new THREE.MeshBasicMaterial({
+                        color: 0xe25822,
+                        transparent: true,
+                        opacity: 0.3
+                    });
+                    
+                    const glow = new THREE.Mesh(glowGeometry, glowMaterial);
+                    scene.add(glow);
+                    
+                    // Create floating symbols around the ember
+                    const symbolsGroup = new THREE.Group();
+                    scene.add(symbolsGroup);
+                    
+                    const symbolGeometry = new THREE.TorusGeometry(0.2, 0.05, 16, 100);
+                    
+                    for (let i = 0; i < 5; i++) {
+                        const angle = (i / 5) * Math.PI * 2;
+                        const radius = 2;
+                        
+                        const symbolMaterial = new THREE.MeshBasicMaterial({
+                            color: 0xe25822,
+                            transparent: true,
+                            opacity: 0.7
+                        });
+                        
+                        const symbol = new THREE.Mesh(symbolGeometry, symbolMaterial);
+                        
+                        symbol.position.x = Math.cos(angle) * radius;
+                        symbol.position.z = Math.sin(angle) * radius;
+                        
+                        symbol.rotation.x = Math.random() * Math.PI;
+                        symbol.rotation.y = Math.random() * Math.PI;
+                        
+                        symbolsGroup.add(symbol);
+                    }
+                    
+                    camera.position.z = 5;
+                    
+                    // Animation
+                    const animate = () => {
+                        requestAnimationFrame(animate);
+                        
+                        // Pulse the ember
+                        const pulseFactor = Math.sin(Date.now() * 0.001) * 0.1 + 0.9;
+                        ember.scale.set(pulseFactor, pulseFactor, pulseFactor);
+                        
+                        // Rotate the glow slightly differently
+                        glow.rotation.x += 0.003;
+                        glow.rotation.y += 0.005;
+                        
+                        // Pulse the glow opacity
+                        glowMaterial.opacity = 0.2 + Math.sin(Date.now() * 0.002) * 0.1;
+                        
+                        // Rotate the symbols group
+                        symbolsGroup.rotation.y += 0.005;
+                        
+                        // Individual symbol rotations
+                        symbolsGroup.children.forEach((symbol, index) => {
+                            symbol.rotation.x += 0.01 + (index * 0.005);
+                            symbol.rotation.z += 0.01 - (index * 0.003);
+                        });
+                        
+                        renderer.render(scene, camera);
+                    };
+                    
+                    animate();
+                    
+                    // Handle container resize
+                    const resizeObserver = new ResizeObserver(() => {
+                        const width = container.clientWidth;
+                        const height = container.clientHeight;
+                        camera.aspect = width / height;
+                        camera.updateProjectionMatrix();
+                        renderer.setSize(width, height);
+                    });
+                    
+                    resizeObserver.observe(container);
+                }
+            };
+            
+            create3DWidget();
+            
+            // Initialize a basic disciples list section
+            const disciplesSection = document.createElement('section');
+            disciplesSection.id = 'disciples';
+            disciplesSection.className = 'section';
+            
+            const disciplesTitle = document.createElement('h2');
+            disciplesTitle.className = 'section-title';
+            disciplesTitle.textContent = 'WORTHY DISCIPLES';
+            
+            const disciplesContent = document.createElement('div');
+            disciplesContent.className = 'section-content';
+            
+            const disciplesTable = document.createElement('table');
+            disciplesTable.innerHTML = `
+                <thead>
+                    <tr>
+                        <th>TITLE</th>
+                        <th>SACRIFICE</th>
+                        <th>ASCENSION LEVEL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Blood Herald</td>
+                        <td>Voice</td>
+                        <td>III</td>
+                    </tr>
+                    <tr>
+                        <td>Ember Keeper</td>
+                        <td>Sight</td>
+                        <td>V</td>
+                    </tr>
+                    <tr>
+                        <td>Ash Walker</td>
+                        <td>Memory</td>
+                        <td>II</td>
+                    </tr>
+                    <tr>
+                        <td>Flame Whisperer</td>
+                        <td>Dream</td>
+                        <td>IV</td>
+                    </tr>
+                </tbody>
+            `;
+            
+            disciplesContent.appendChild(disciplesTable);
+            disciplesSection.appendChild(disciplesTitle);
+            disciplesSection.appendChild(disciplesContent);
+            
+            // Add disciples section to the second column
+            document.querySelectorAll('.column')[1].appendChild(disciplesSection);
+        });
+    </script>
+</body>
+</html>
